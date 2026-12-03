@@ -1,9 +1,10 @@
 === HDWebmobile Live Shopping with Agora ===
 Contributors: htrxuan
+Donate link: https://paypal.me/htrxuan/20
 Tags: live shopping, agora, livestream, commerce, woocommerce
 Requires at least: 5.8
-Tested up to: 7.0
-Stable tag: 1.0.3
+Tested up to: 7.2
+Stable tag: 1.0.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -41,20 +42,60 @@ This service is provided by **Agora.io**:
 *   [Agora.io Terms of Service](https://www.agora.io/en/terms-of-service/)
 *   [Agora.io Privacy Policy](https://www.agora.io/en/privacy-policy/)
 
+= Enjoying this plugin? =
+If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-live-shopping-with-agora/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-live-shopping-with-agora/) first so it can be fixed.
+
+= Need help with your store? =
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
+
 == Installation ==
 
 1.  Upload the plugin files to the `/wp-content/plugins/hdwebmobile-live-shopping-with-agora` directory, or install the plugin through the WordPress plugins screen directly.
 2.  Activate the plugin through the 'Plugins' screen in WordPress.
-3.  Go to "Agora Live Shopping" -> "Settings" to configure your Agora App ID and Certificate.
+3.  Go to "Live Shopping" -> "Settings" to configure your Agora App ID and Certificate.
 4.  Create a new Livestream post and start selling!
+
+== How to Use ==
+
+= 1. Get your Agora.io credentials =
+Sign up at [agora.io](https://www.agora.io/) and create a project in the Agora Console. You'll need:
+
+* **App ID** — always required.
+* **App Certificate** — optional, but strongly recommended; it enables token-based security for your stream.
+* **Customer ID** and **Customer Secret** (found under RESTful API in the console) — optional, only needed if you want usage-minutes tracking on the dashboard.
+* **Project ID** (found under Project Management — different from the App ID) — also only for usage tracking.
+
+= 2. Enter your credentials =
+Go to **Live Shopping > Settings** (Screenshot 1) and paste in your App ID and Certificate. If you also want the "Agora Service Usage" figure on the dashboard, fill in the Customer ID/Secret and Project ID too. The Diagnostic Checklist on this page tells you at a glance what's configured and what's still missing — including a reminder that **Signaling (RTM)** must be enabled for your project in the Agora Console, or chat won't work even with a correct App ID.
+
+= 3. Create a livestream =
+Go to **Live Shopping > Add New Stream**. Give it a title, and configure:
+
+* **Host Name / Host Avatar** — who's shown as the broadcaster.
+* **Featured Products** — tick any WooCommerce products you want pinned to the shopping bag during this stream.
+
+Publish the post. In the **Embed Shortcode** box in the sidebar, copy the `[hdlsa_stream id="..."]` shortcode (Screenshot 4).
+
+= 4. Embed it on a page =
+Paste the shortcode into any page or post. Your theme's header/footer wraps around it normally — the stream itself renders as a self-contained player with chat, a "floating hearts" like button, and a shopping-bag button that opens the Featured Products you selected (Screenshot 2).
+
+= 5. Go live =
+Open the page as the host (the same WordPress user who owns the livestream post, or an administrator) to get broadcaster controls (camera/mic, start/stop). Anyone else who opens the same page joins as a viewer automatically — no separate viewer link needed.
+
+= 6. After the stream =
+Duration, unique viewers, and peak concurrent viewers are recorded automatically and shown both on the stream's own edit screen and on the aggregate **Live Shopping > Dashboard** (Screenshot 3), which also totals your last-30-days Agora usage minutes if you entered REST API credentials. Chat history and the analytics report are both exportable as CSV from the stream's edit screen.
 
 == Screenshots ==
 
-1.  Broadcaster Interface
-2.  Viewer Interface
-3.  Admin Dashboard
+1. Settings screen — enter your Agora App ID/Certificate and REST API credentials, with a live diagnostic checklist.
+2. The live stream player as embedded on a page: video area, chat, like button, and shopping-bag product panel.
+3. The aggregate dashboard: lifetime viewers, peak viewers, airtime, Agora usage minutes, and recent streams.
+4. The stream edit screen: host details, featured products, analytics, and the ready-to-copy embed shortcode.
 
 == Changelog ==
+
+= 1.0.4 =
+* Confirmed compatibility with WordPress 7.1.
 
 = 1.0.3 =
 * Confirmed compatibility with WordPress 7.0.
