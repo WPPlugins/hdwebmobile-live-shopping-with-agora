@@ -122,6 +122,177 @@ class HDLSA_Admin
 				submit_button();
 				?>
 			</form>
+			<?php $this->render_sibling_plugins_panel('hdwebmobile-live-shopping-with-agora'); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * A self-contained "more plugins by this author" panel, shown at the bottom of this
+	 * plugin's own settings page only (never a global admin notice or dashboard widget) --
+	 * stays within WordPress.org's guidelines for author self-promotion.
+	 */
+	private function render_sibling_plugins_panel($exclude_slug)
+	{
+		if (!function_exists('is_plugin_active')) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$plugins = array(
+			'hdwebmobile-mix-match-bundles' => array(
+				'name' => 'Mix & Match Bundles',
+				'file' => 'hdwebmobile-mix-match-bundles/hdwebmobile-mix-match-bundles.php',
+				'description' => __('Build-a-box bundles for WooCommerce.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-back-in-stock-waitlist' => array(
+				'name' => 'Back In Stock & Waitlist',
+				'file' => 'hdwebmobile-back-in-stock-waitlist/hdwebmobile-back-in-stock-waitlist.php',
+				'description' => __('Notify customers the moment an out-of-stock product is back.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-spin-and-win' => array(
+				'name' => 'Spin & Win',
+				'file' => 'hdwebmobile-spin-and-win/hdwebmobile-spin-and-win.php',
+				'description' => __('A gamified discount-wheel popup with server-enforced one spin per email.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-abandoned-cart-recovery' => array(
+				'name' => 'Abandoned Cart Recovery',
+				'file' => 'hdwebmobile-abandoned-cart-recovery/hdwebmobile-abandoned-cart-recovery.php',
+				'description' => __('Recover lost sales with automatic cart-recovery emails.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-live-shopping-with-agora' => array(
+				'name' => 'Live Shopping with Agora',
+				'file' => 'hdwebmobile-live-shopping-with-agora/hdwebmobile-live-shopping-with-agora.php',
+				'description' => __('Sell live on livestream video with real-time WooCommerce checkout.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-loyalty-points' => array(
+				'name' => 'Loyalty Points & Store Credit',
+				'file' => 'hdwebmobile-loyalty-points-store-credit/hdwebmobile-loyalty-points-store-credit.php',
+				'description' => __('Customers earn points on orders and redeem them for a discount -- balance always computed from an audit-logged ledger.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-media-folder-roles' => array(
+				'name' => 'Media Folder Roles',
+				'file' => 'hdwebmobile-media-folder-roles/hd-media-folder-roles.php',
+				'description' => __('Organize the Media Library into folders with per-role permissions.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-socials-floating' => array(
+				'name' => 'Socials Floating',
+				'file' => 'hdwebmobile-socials-floating/hdwebmobile-socials-floating.php',
+				'description' => __('A floating social-media contact bar for your site.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-wishlist' => array(
+				'name' => 'Wishlist',
+				'file' => 'hdwebmobile-wishlist/hdwebmobile-wishlist.php',
+				'description' => __('A wishlist that works with block-based Shop pages and guest browsing.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-formula-pricing' => array(
+				'name' => 'Formula Pricing',
+				'file' => 'hdwebmobile-formula-pricing/hdwebmobile-formula-pricing.php',
+				'description' => __('Price products from customer-entered numbers via a safe formula -- no eval().', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-frequently-bought-together' => array(
+				'name' => 'Frequently Bought Together',
+				'file' => 'hdwebmobile-frequently-bought-together/hdwebmobile-frequently-bought-together.php',
+				'description' => __('An Amazon-style widget that adds several related products in one click.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-checkout-delivery-scheduler' => array(
+				'name' => 'Checkout Delivery Scheduler',
+				'file' => 'hdwebmobile-checkout-delivery-scheduler/hdwebmobile-checkout-delivery-scheduler.php',
+				'description' => __('Let customers pick a delivery date and time slot at checkout.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-product-options' => array(
+				'name' => 'Product Options & Add-ons',
+				'file' => 'hdwebmobile-product-options-add-ons/hdwebmobile-product-options-add-ons.php',
+				'description' => __('Add paid text, dropdown, and checkbox options to products -- flat pricing only, no formulas.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-invoices-packing-slips' => array(
+				'name' => 'Invoices & Packing Slips',
+				'file' => 'hdwebmobile-invoices-packing-slips/hdwebmobile-invoices-packing-slips.php',
+				'description' => __('On-demand invoice and packing-slip documents, printable to PDF from any browser.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+            'hdwebmobile-gift-cards' => array(
+                'name' => 'Gift Cards',
+                'file' => 'hdwebmobile-gift-cards/hdwebmobile-gift-cards.php',
+                'description' => __('Sell digital gift cards redeemed through WooCommerce\'s own native coupon field.', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+            'hdwebmobile-shipment-tracking' => array(
+                'name' => 'Shipment Tracking',
+                'file' => 'hdwebmobile-shipment-tracking/hdwebmobile-shipment-tracking.php',
+                'description' => __('Add a carrier and tracking number to any order and show it to the customer.', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+            'hdwebmobile-order-export' => array(
+                'name' => 'Order Export',
+                'file' => 'hdwebmobile-order-export/hdwebmobile-order-export.php',
+                'description' => __('Export orders to CSV, filtered by date range and status.', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+            'hdwebmobile-photo-video-reviews' => array(
+                'name' => 'Photo & Video Reviews',
+                'file' => 'hdwebmobile-photo-video-reviews/hdwebmobile-photo-video-reviews.php',
+                'description' => __('Let customers attach photos and short videos to their product reviews.', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+            'hdwebmobile-simple-subscriptions' => array(
+                'name' => 'Simple Subscriptions',
+                'file' => 'hdwebmobile-simple-subscriptions/hdwebmobile-simple-subscriptions.php',
+                'description' => __('Sell recurring products -- renewal state is always plain scalar columns, never a serialized blob.', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+            'hdwebmobile-product-enquiry' => array(
+                'name' => 'Product Enquiry',
+                'file' => 'hdwebmobile-product-enquiry/hdwebmobile-product-enquiry.php',
+                'description' => __('A pre-sale "ask a question" form for any product -- every field is escaped at the point of output.', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+            'hdwebmobile-product-file-upload' => array(
+                'name' => 'Product File Upload',
+                'file' => 'hdwebmobile-product-file-upload/hdwebmobile-product-file-upload.php',
+                'description' => __('Let customers upload a file with a product -- accepted types are always a hardcoded safe list, never "allow all".', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+            'hdwebmobile-otp-login' => array(
+                'name' => 'OTP Login',
+                'file' => 'hdwebmobile-otp-login/hdwebmobile-otp-login.php',
+                'description' => __('Passwordless email one-time-code login -- a session is only ever created after a hashed, single-use code is verified.', 'hdwebmobile-live-shopping-with-agora'),
+            ),
+			'hdwebmobile-vendor-marketplace' => array(
+				'name' => 'Vendor Marketplace',
+				'file' => 'hdwebmobile-vendor-marketplace/hdwebmobile-vendor-marketplace.php',
+				'description' => __('Turn your store into a multi-vendor marketplace -- vendors can only ever touch their own products, orders, and earnings, enforced by WordPress\'s own core capability system.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-request-a-quote' => array(
+				'name' => 'Request a Quote',
+				'file' => 'hdwebmobile-request-a-quote/hdwebmobile-request-a-quote.php',
+				'description' => __('Let customers request a custom price on any product -- only your own signed-off quote, viewed by its owner or an unguessable token, can ever become a cart price.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+			'hdwebmobile-license-key-delivery' => array(
+				'name' => 'License Key Delivery',
+				'file' => 'hdwebmobile-license-key-delivery/hdwebmobile-license-key-delivery.php',
+				'description' => __('Sell software license keys through WooCommerce -- keys are pasted or generated in wp-admin, never imported from an uploaded file.', 'hdwebmobile-live-shopping-with-agora'),
+			),
+		);
+
+		unset($plugins[$exclude_slug]);
+		?>
+		<div class="hdwebmobile-sibling-plugins" style="margin-top:2em;padding:1.5em;background:#fff;border:1px solid #dcdcde;border-radius:4px;max-width:800px;">
+			<h2 style="margin-top:0;"><?php esc_html_e('More WooCommerce Plugins by HDWebmobile', 'hdwebmobile-live-shopping-with-agora'); ?></h2>
+			<table class="widefat striped" style="margin-top:1em;">
+				<tbody>
+					<?php foreach ($plugins as $plugin) : ?>
+						<?php $active = is_plugin_active($plugin['file']); ?>
+						<?php $installed = file_exists(WP_PLUGIN_DIR . '/' . $plugin['file']); ?>
+						<tr>
+							<td>
+								<strong><?php echo esc_html($plugin['name']); ?></strong><br />
+								<span style="opacity:.75;"><?php echo esc_html($plugin['description']); ?></span>
+							</td>
+							<td style="text-align:right;white-space:nowrap;vertical-align:middle;">
+								<?php if ($active) : ?>
+									<span style="color:#1a7f37;">&#10003; <?php esc_html_e('Active', 'hdwebmobile-live-shopping-with-agora'); ?></span>
+								<?php elseif ($installed) : ?>
+									<a href="<?php echo esc_url(admin_url('plugins.php')); ?>" class="button button-small"><?php esc_html_e('Activate', 'hdwebmobile-live-shopping-with-agora'); ?></a>
+								<?php else : ?>
+									<a href="https://hdwebmobile.com/plugins/" target="_blank" rel="noopener noreferrer" class="button button-small"><?php esc_html_e('Learn More', 'hdwebmobile-live-shopping-with-agora'); ?></a>
+								<?php endif; ?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
 		</div>
 		<?php
 	}
