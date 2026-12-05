@@ -1,15 +1,15 @@
 === HDWebmobile Live Shopping with Agora ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: live shopping, agora, livestream, commerce, woocommerce
+Tags: live shopping, agora, livestream, live video, live selling
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Enable live shopping streams on your WordPress site using Agora.io.
+Host live shopping streams on your site with Agora video and chat, and let viewers add the featured products to their cart while they watch.
 
 == Description ==
 
@@ -55,6 +55,20 @@ This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPr
 3.  Go to "Live Shopping" -> "Settings" to configure your Agora App ID and Certificate.
 4.  Create a new Livestream post and start selling!
 
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. It does not store any order data, so your order storage setting makes no difference.
+
+= Does it work with the block-based Cart and Checkout? =
+It does not change the Cart or Checkout, so it works with either. Products featured in a stream are added to the cart the normal WooCommerce way.
+
+= Will it work with my theme? =
+The stream is placed with a shortcode on any page, so it works with classic and block themes.
+
+= Does it send data to external services? =
+Yes. Live video and chat run on Agora, a third-party streaming service. See the External services section of this readme for what is sent and when.
+
 == How to Use ==
 
 = 1. Get your Agora.io credentials =
@@ -94,8 +108,19 @@ Duration, unique viewers, and peak concurrent viewers are recorded automatically
 
 == Changelog ==
 
+= 1.0.5 =
+* Security: chat messages are now always shown as plain text, so a viewer can no longer inject HTML or scripts into the chat.
+* Security: viewer tokens are now audience-only and tied to the stream page; only the stream's author receives a broadcaster token.
+* Security: chat history and viewer statistics are only stored on published live-stream pages, guest display names are set by the site, and the public endpoints are rate limited.
+* Security: only the host can feature a product in the viewer overlay.
+
 = 1.0.4 =
 * Confirmed compatibility with WordPress 7.1.
 
 = 1.0.3 =
 * Confirmed compatibility with WordPress 7.0.
+
+== Upgrade Notice ==
+
+= 1.0.5 =
+Security release: fixes chat and stream-token handling. Update recommended.
